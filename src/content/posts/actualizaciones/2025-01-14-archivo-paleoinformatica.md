@@ -50,6 +50,8 @@ Los siguientes documentos son, para mi, de gran interés, y de los que disfruto 
 
 - [Lanzamiento Amiga 1000 en 1985](https://youtu.be/rgRn44377No?si=QjQhTeHzlhFWRHLF) - Ordenador Amiga 1000.
 
+- [Historia de la informática](https://youtu.be/7eOKcLnm0Xo?si=qX6ixCJXK6gIYG-a) - Canal Historia, video.
+
 ### Hardware
 
 - [Old-Computers Museum](https://web.archive.org/web/20231120221617/https://www.old-computers.com/museum/default.asp), actualmente en reconstrucción. www.old-computers.com puede verse en Archive.org.
