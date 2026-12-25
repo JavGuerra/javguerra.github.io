@@ -17,7 +17,7 @@ const sortedTags = [...tags].sort((a, b) =>
     <div data-pagefind-ignore="all">
         {title && <h2>{title}</h2>}
 
-        <div class="flex flex-wrap mt-4">
+        <div class="flex flex-wrap mt-6">
             {sortedTags.map(tag => (
                 <TagLabel tag={tag} />
             ))}

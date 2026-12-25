@@ -1,7 +1,18 @@
-<button id="menu-btn">
-    <span class="sr-only">Abrir menú principal</span>
 
-    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+<button
+    id="menu-btn"
+    type="button"
+    aria-label="Abrir menú principal"
+    aria-expanded="false"
+    aria-controls="menu-items"
+>
+    <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+    >
         <title>Hamburguesa</title>
         <g fill="none">
             <path
@@ -10,28 +21,27 @@
                 stroke-width="1.5"
                 stroke-linecap="round"
                 stroke-linejoin="round"
-            ></path>
+            />
         </g>
     </svg>
 </button>
 
 <script>
-    function toggleMenu() {
+    document.addEventListener('astro:page-load', () => {
+        const menuBtn = document.querySelector('#menu-btn');
         const menuItems = document.querySelector('#menu-items');
 
-        if (menuItems) {
-            menuItems.classList.toggle('hidden');
-        }
-    }
+        if (!menuBtn || !menuItems) return;
 
-    function setupMenu() {
-        const menuBtn = document.querySelector('#menu-btn');
+        menuBtn.addEventListener('click', () => {
+            const isHidden = menuItems.classList.toggle('hidden');
 
-        if (menuBtn) {
-            menuBtn.removeEventListener('click', toggleMenu);
-            menuBtn.addEventListener('click', toggleMenu);
-        }
-    }
+            menuBtn.setAttribute('aria-expanded', String(!isHidden));
 
-    document.addEventListener('astro:page-load', setupMenu);
+            menuBtn.setAttribute(
+                'aria-label',
+                isHidden ? 'Abrir menú principal' : 'Cerrar menú principal'
+            );
+        });
+    });
 </script>

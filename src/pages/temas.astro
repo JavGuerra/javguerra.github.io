@@ -1,8 +1,6 @@
 ---
-import '@/styles/pagefind-ui-custom.css';
 import { getPosts, getNewPost } from '@/scripts/postsUtils';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import SearchBox from '@/components/SearchBox.astro';
 import BlogPostCard from "@/components/BlogPostCard.astro";
 import ResourceList from '@/components/ResourceList.astro';
 import AllTags from '@/components/AllTags.astro';
@@ -17,21 +15,26 @@ const tags = [
 
 <BaseLayout pageTitle="Temas" subTitle="Enlaces recomendados">
 
-    <h2 class="mt-2 mb-6">Buscador</h2>
-
-    <SearchBox />
+    <h2 class="mt-2">Última entrada</h2>
 
     {newPost && 
-        <ul class="my-8 text-center md:text-left">
+        <ul class="my-6 text-center md:text-left">
             <BlogPostCard
                 frontmatter={newPost.frontmatter}
                 href={newPost.href}
-                firstParagraph={newPost.firstParagraph}
+                ignorePrefetch={true}
             />
         </ul>
     }
 
-    <ul class="link-card-grid mt-10">
+    <div class="mt-2">
+        <AllTags
+            title="Etiquetas del blog"
+            tags={tags}
+        />
+    </div>
+
+    <ul class="link-card-grid my-10">
         <ResourceList
             title="Destacados del blog"
             resources={resources.in}
@@ -42,13 +45,6 @@ const tags = [
             resources={resources.out}
         />
     </ul>
-
-    <div class="md:-mt-4 mb-10">
-        <AllTags
-            title="Etiquetas del blog"
-            tags={tags}
-        />
-    </div>
 
     <Card href="/social" title="Social">
         Accede a las últimas publicaciones que comparto en mis redes sociales.
