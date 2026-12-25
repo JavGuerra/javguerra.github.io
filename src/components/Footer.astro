@@ -3,13 +3,15 @@ import siteConfig from '@/siteConfig.json';
 import FooterIcon from './FooterIcon.astro';
 
 const social = siteConfig.social;
-//type SocialPlatform = keyof typeof social;
-//const getSocialUrl = (platform: SocialPlatform): string =>
-//  `https://www.${platform}.com/${social[platform]}`;
 
-const icons = import.meta.glob('@/assets/footer/*.svg', { eager: true });
+const icons = import.meta.glob('@/assets/footer/*.svg', {
+    eager: true,
+    query: '?raw',
+    import: 'default'
+});
+
 const getSvgIcon = (name: string) =>
-  icons[`/src/assets/footer/${name}.svg`] as Record<string, any>;
+    icons[`/src/assets/footer/${name}.svg`] as string;
 ---
 
 <footer>
