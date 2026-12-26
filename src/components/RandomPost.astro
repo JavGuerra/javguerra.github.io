@@ -7,7 +7,7 @@ const sortedPosts = await getSortedPostsData({
 });
 ---
 
-<ul class="my-8 text-center md:text-left">
+<div class="my-8 text-center md:text-left">
     {sortedPosts && sortedPosts.map((post, index) => (
         <div
             class={index === 0 ? '' : 'hidden'}
@@ -20,7 +20,7 @@ const sortedPosts = await getSortedPostsData({
         />
         </div>
     ))}
-</ul>
+</div>
 
 <script is:inline>
     let interval = null;

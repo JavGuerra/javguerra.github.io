@@ -7,7 +7,6 @@ interface Props {
 }
   
 import { Image } from "astro:assets";
-import ButtonLink from "./ButtonLink.astro";
 import FormattedDate from '@/components/FormattedDate.astro';
 
 const { 
@@ -26,13 +25,13 @@ const {
 const route = `/blog/${href}`;
 ---
 
-<li class="post-card scroll-reveal">
-  <a href={route} role="button" aria-label={title} data-astro-prefetch={ignorePrefetch ? null : ''}>
+<div class="post-card scroll-reveal">
+  <a href={route} data-astro-prefetch={ignorePrefetch ? null : ''}>
     <article class="md:flex md:flex-row-reverse">
 
       { coverImage && 
         <Image src={coverImage.image} alt={coverImage.alt}
-          class="mb-2 w-[192px] mx-auto rounded transition-transform duration-300 transform scale-100 hover:scale-125 hover:shadow-xl ease-in-out origin-bottom md:origin-top-left" inferSize loading="lazy" transition:name={route} />} 
+          class="mb-2 w-[192px] mx-auto md:self-start md:shrink-0 rounded transition-transform duration-300 transform scale-100 hover:scale-125 hover:shadow-xl ease-in-out origin-bottom md:origin-top-left" inferSize loading="lazy" transition:name={route} />} 
       
       <div class="w-full md:me-4">
         <small class="gray">
@@ -42,10 +41,12 @@ const route = `/blog/${href}`;
         <p class="mt-2">{description}</p>
         <p class="gray md:-mt-2 leading-tight"><small set:html={firstParagraph}></small></p>
         <div class="mt-4 md:mt-0">
-          <ButtonLink href={route} text="Leer" small />
+          <span class="inline-block px-3 pb-1 text-sm font-bold rounded bg-violet-500 text-white hover:bg-violet-700 transition-colors">
+            Leer
+          </span>
         </div>
       </div>
       
     </article>
   </a>
-</li>
+</div>

@@ -1,7 +1,6 @@
 ---
 import siteConfig from '@/siteConfig.json';
 import HeroCard from '@/components/HeroCard.astro';
-import ButtonLink from '@/components/ButtonLink.astro';
 
 import javImg from '/public/assets/img/javguerra.webp';
 
@@ -27,7 +26,9 @@ const href = "/acerca-de";
     }
 
     <div class="w-full mt-5 mb-2 md:mt-3 md:mb-0">
-      <ButtonLink href={href} text="Sobre&nbsp;mi&nbsp;→" />
+      <span class="inline-block px-3 pb-1 font-bold rounded bg-violet-500 text-white hover:bg-violet-700 transition-colors">
+        Sobre&nbsp;mi&nbsp;→
+      </span>
     </div>
   </div>
   

@@ -18,13 +18,13 @@ const tags = [
     <h2 class="mt-2">Última entrada</h2>
 
     {newPost && 
-        <ul class="my-6 text-center md:text-left">
+        <div class="my-6 text-center md:text-left">
             <BlogPostCard
                 frontmatter={newPost.frontmatter}
                 href={newPost.href}
                 ignorePrefetch={true}
             />
-        </ul>
+        </div>
     }
 
     <div class="mt-2">
