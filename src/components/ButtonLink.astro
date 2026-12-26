@@ -13,26 +13,22 @@ const isDisabled = href === "#";
 // Si no hay 'href', actuará como botón de "Volver atrás"
 const isBackButton = !href;
 
-const baseClass = "inline-block px-3 pb-1 font-bold rounded cursor-pointer";
+const baseClass = "inline-block px-3 pb-1 font-bold rounded";
 const stateClass = isDisabled
-    ? "bg-gray-200 text-gray-500 dark:bg-gray-800 cursor-not-allowed disabled"
-    : "bg-violet-500 text-white hover:bg-violet-700 focus:outline-none focus:ring-2 focus:ring-violet-500/50 transition-colors";
+    ? "bg-gray-200 text-gray-500 dark:bg-gray-800 cursor-not-allowed"
+    : "cursor-pointer bg-violet-500 text-white hover:bg-violet-700 focus:outline-none focus:ring-2 focus:ring-violet-500/50 transition-colors";
 const sizeClass = small ? "text-sm" : "";
 
 const buttonClass = `${baseClass} ${stateClass} ${sizeClass}`.trim();
 ---
 
-<a 
-  href={href || "#"} 
-  class={buttonClass} 
-  aria-label={ariaLabel}
-  aria-disabled={isDisabled} 
-  role="button" 
-  data-astro-prefetch={!isBackButton && !isDisabled ? true : undefined}
-  data-back-button={isBackButton ? "" : undefined}
-  set:html={text}
->
-</a>
+{isDisabled ? (
+  <span class={buttonClass} set:html={text} />
+) : isBackButton ? (
+  <button type="button" class={buttonClass} aria-label={ariaLabel} data-back-button set:html={text} />
+) : (
+  <a href={href} class={buttonClass} aria-label={ariaLabel} data-astro-prefetch set:html={text} />
+)}
 
 <script>
   function setupBackButtons() {
@@ -40,11 +36,7 @@ const buttonClass = `${baseClass} ${stateClass} ${sizeClass}`.trim();
     backButtons.forEach((button) => {
       if (button.hasAttribute('data-has-back-listener')) return;
       button.setAttribute('data-has-back-listener', 'true');
-
-      button.addEventListener('click', (event) => {
-        event.preventDefault();
-        window.history.back();
-      });
+      button.addEventListener('click', () => window.history.back());
     });
   }
 
