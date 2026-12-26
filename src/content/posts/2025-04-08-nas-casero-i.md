@@ -40,7 +40,7 @@ El equipo va a necesitar una caja adecuada, su placa base, memoria RAM suficient
 
 ### Caja
 
-La caja elegida es una [Jonsbo N4 White](https://www.jonsbo.com/en/products/N4White.html) como la que se muestra en la foto de esta entrada. La he adquirido en la tienda Xtremmedia, por 119,09€. Elegí el color blanco porque es el que mejor se mimetiza con la estantería. **Nota**: la tienda online ubicada en "www.xtremmedia.com/", y la tienda física ya no existen.
+La caja elegida es una [Jonsbo N4 White](https://www.jonsbo.com/en/products/N4White.html) como la que se muestra en la foto de esta entrada. La he adquirido en la tienda Xtremmedia, por 119,09€. Elegí el color blanco porque es el que mejor se mimetiza con la estantería. **Nota**: la tienda online ubicada en `www.xtremmedia.com` y la tienda física ya no existen.
 
 Esta caja tiene bahías para 6 HDD y dos SSD. está preparado para [cambio de discos en caliente](https://es.wikipedia.org/wiki/Cambio_en_caliente) (*hot swapping*), incluye ventilador trasero de 120mm y tiene las medidas perfectas para el espacio donde va a ir ubicado: 286mm de ancho 300mm de profundidad y  228mm de altura. Esto permite un espacio de 100mm en la parte superior para disipar calor y un poco más de 20mm en los laterales. En la parte trasera dispone también de unos 100mm de espacio aproximadamente.
 

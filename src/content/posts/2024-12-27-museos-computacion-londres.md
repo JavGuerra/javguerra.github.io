@@ -34,7 +34,7 @@ Reino Unido es el país que vio nacer la informática como la conocemos hoy y de
 [Alan Turing](https://javguerra.badared.com/galeria/photos/2024-12-COMPUTER-LONDON/Bletchley_Park_Turing.jpg)
 
 [<img src="https://javguerra.badared.com/galeria/photos/2024-12-COMPUTER-LONDON/Bletchley_Park_Enigma.jpg" alt="Enigma" width="200"/>](https://javguerra.badared.com/galeria/photos/2024-12-COMPUTER-LONDON/Bletchley_Park_Enigma.jpg)
-[Enigma](ttps://javguerra.badared.com/galeria/photos/2024-12-COMPUTER-LONDON/Bletchley_Park_Enigma.jpg)
+[Enigma](https://javguerra.badared.com/galeria/photos/2024-12-COMPUTER-LONDON/Bletchley_Park_Enigma.jpg)
 
 Hablando de códigos, en el Museo Británico está la original piedra de Rosetta, que también pude ver.
 
