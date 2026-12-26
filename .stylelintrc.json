@@ -5,6 +5,9 @@
   ],
   "rules": {
     "no-empty-source": null,
+    "at-rule-prelude-no-invalid": null,
+    "selector-class-pattern": null,
+    "keyframes-name-pattern": null,
     "at-rule-no-unknown": [
       true,
       {

@@ -15,6 +15,11 @@ interface Props {
     id: string;
 }
 
+/**
+ * campos del frontmatter que es posible añadir:
+ * - updatedDate = pubDate
+ * - info
+**/
 const { 
   id, 
   frontmatter: {
@@ -23,10 +28,8 @@ const {
     description,
     author,
     pubDate,
-    updatedDate = pubDate,
     coverImage,
-    tags,
-    info
+    tags
   } 
 } = Astro.props;
 ---

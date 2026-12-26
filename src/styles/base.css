@@ -7,7 +7,6 @@
 }
 
 body { @apply mx-auto max-w-prose p-4 md:py-8 lg:text-lg xl:text-xl text-gray-900 dark:text-gray-50 bg-gray-50 dark:bg-gray-950;
-
     @apply w-screen h-screen bg-cover bg-center;
 
     background-image: url('../assets/bg.svg') !important;
@@ -28,6 +27,7 @@ h4 { @apply text-xl md:text-2xl font-normal mt-4 mb-2; }
 
 h1, h2, h3, h4 {
     font-family: 'Blogger_Sans', sans-serif;
+
     @apply font-normal text-transparent bg-clip-text bg-gradient-to-br from-violet-800 dark:from-violet-400 via-blue-500 dark:via-pink-200 to-green-300 dark:to-orange-300 !important;
 }
 

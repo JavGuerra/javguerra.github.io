@@ -1,6 +1,10 @@
 ---
+import type { ImageMetadata } from 'astro';
+import type { CollectionEntry } from 'astro:content';
+
 interface Props {
-  frontmatter: Record<string, any>;
+  frontmatter: Pick<CollectionEntry<'posts'>['data'],
+    'title' | 'description' | 'author' | 'pubDate' | 'coverImage'>;
   href: string;
   firstParagraph?: string;
   ignorePrefetch?: boolean;
@@ -30,8 +34,8 @@ const route = `/blog/${href}`;
     <article class="md:flex md:flex-row-reverse">
 
       { coverImage && 
-        <Image src={coverImage.image} alt={coverImage.alt}
-          class="mb-2 w-[192px] mx-auto md:self-start md:shrink-0 rounded transition-transform duration-300 transform scale-100 hover:scale-125 hover:shadow-xl ease-in-out origin-bottom md:origin-top-left" inferSize loading="lazy" transition:name={route} />} 
+        <Image src={coverImage.image as ImageMetadata} alt={coverImage.alt}
+          class="mb-2 w-[192px] mx-auto md:self-start md:shrink-0 rounded transition-transform duration-300 transform scale-100 hover:scale-125 hover:shadow-xl ease-in-out origin-bottom md:origin-top-left" loading="lazy" transition:name={route} />} 
       
       <div class="w-full md:me-4">
         <small class="gray">

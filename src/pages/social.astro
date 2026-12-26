@@ -31,6 +31,14 @@ const social = siteConfig.social;
 
   const route = `https://indieweb.social/api/v1/accounts/109292343224519197/statuses?limit=${siteConfig.socialPosts}`;
 
+  interface MastodonPost {
+    content: string;
+    url: string;
+    created_at: string;
+    media_attachments?: unknown[];
+    reblog: MastodonPost | null;
+  }
+
   async function loadPosts() {
     const postsElement = document.getElementById('posts');
     if (!postsElement) return;
@@ -38,7 +46,7 @@ const social = siteConfig.social;
     try {
       const response = await fetch(route);
       if (!response.ok) throw new Error(response.statusText);
-      const posts = await response.json();
+      const posts: MastodonPost[] = await response.json();
 
       if (!posts || posts.length === 0) {
         postsElement.innerHTML = '<p>No se encontraron posts.</p>';
@@ -48,9 +56,9 @@ const social = siteConfig.social;
       postsElement.innerHTML = `
         <h2 class="mb-6">Últimas publicaciones</h2>
         <ul>
-        ${posts.map((post: any) => {
+        ${posts.map((post) => {
           const isReblog = post.reblog != null;
-          const originalPost = isReblog ? post.reblog : post;
+          const originalPost = post.reblog ?? post;
           const contentIsEmpty = !originalPost.content || originalPost.content.replace(/<[^>]*>/g, '').trim() === '';
           const hasMedia = originalPost.media_attachments && originalPost.media_attachments.length > 0;
           const multimediaLink = hasMedia ? `<small>Incluye contenido multimedia <a href="${originalPost.url}">👁️ Ver en origen →</a></small><br />` : '';
