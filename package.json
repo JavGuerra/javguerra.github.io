@@ -12,7 +12,11 @@
     "build:check": "npm run check:types && npm run build && npm run check:links",
     "build:check:full": "npm run check:types && npm run build && npm run check:links:full",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "lint": "npm run lint:js && npm run lint:css",
+    "lint:js": "eslint .",
+    "lint:css": "stylelint \"src/**/*.{css,astro}\"",
+    "lint:fix": "eslint . --fix && stylelint \"src/**/*.{css,astro}\" --fix"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
@@ -23,16 +27,18 @@
   },
   "devDependencies": {
     "@astrojs/tailwind": "^6.0.2",
-    "@tailwindcss/typography": "^0.5.20",
+    "@tailwindcss/typography": "^0.5.4",
     "@typescript-eslint/parser": "^8.68.0",
-    "astro-eslint-parser": "^1.4.0",
-    "eslint": "^10.9.1",
-    "eslint-plugin-astro": "^1.7.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-astro": "^3.2.3",
     "postcss": "^8.5.26",
-    "postcss-html": "^1.7.0",
-    "stylelint-config-html": "^1.1.0",
+    "postcss-html": "^2.0.1",
+    "stylelint": "^18.3.0",
+    "stylelint-config-html": "^2.0.0",
+    "stylelint-config-standard": "^41.1.0",
     "tailwindcss": "^3.4.19",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.77.0"
   },
   "overrides": {
     "@astrojs/tailwind": {
@@ -40,6 +46,12 @@
     },
     "astro-pagefind": {
       "astro": "$astro"
+    },
+    "css-what": "^8.1.0",
+    "css-select": "^7.0.0",
+    "domutils": "^4.1.2",
+    "@tailwindcss/typography": {
+      "postcss-selector-parser": "^6.1.6"
     }
   },
   "allowScripts": {

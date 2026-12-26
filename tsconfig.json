@@ -1,12 +1,9 @@
 {
   "extends": "astro/tsconfigs/base",
   "compilerOptions": {
-    "baseUrl": ".",
-    "resolveJsonModule": true,
-    "allowSyntheticDefaultImports": true,
     "paths": {
-      "@/*": ["src/*"],
-      "@posts/*": ["src/content/posts/*"]
+      "@/*": ["./src/*"],
+      "@posts/*": ["./src/content/posts/*"]
     }
   },
   "exclude": ["dist"]

@@ -11,11 +11,11 @@ const { href, icon, alt } = Astro.props;
 <a href={href} aria-label={alt} class="footer-icon" set:html={icon} />
 
 <style>
-    .footer-icon :global(svg path:first-of-type) {
+    .footer-icon :global(svg path[data-hover-color="true"]) {
         transition: fill 0.2s ease;
     }
 
-    .footer-icon:hover :global(svg path:first-of-type) {
+    .footer-icon:hover :global(svg path[data-hover-color="true"]) {
         fill: #8B5CF6;
     }
 </style>
