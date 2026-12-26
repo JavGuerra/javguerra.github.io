@@ -10,11 +10,13 @@ import RandomPost from '@/components/RandomPost.astro';
 
   <h2>Bienvenida</h2>
 
-  <ul class="-mt-4">
-    <div class="my-8">
+  <ul>
+    <div class="mt-6">
       <Hero />
     </div>
 
+    <RandomPost />
+    
     <Card href="/portfolio" title="Portfolio">
       Visita mi portfolio para saber más sobre mis conocimientos aplicados.
     </Card>
@@ -29,7 +31,5 @@ import RandomPost from '@/components/RandomPost.astro';
       Accede a la lista de temas y a los enlaces recomendados.
     </Card>
   </ul>
-
-  <RandomPost />
 
 </BaseLayout>
