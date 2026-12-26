@@ -13,9 +13,9 @@ tags:
     - Sinclair Spectrum
 ---
 
-# Sinclair QL
+Listado de recursos de que dispongo relacionados con el ordenador Sinclair QL y el Inves Spectrum+.
 
-Listado de recursos de que dispongo relacionados con el ordenador Sinclair QL.
+# Sinclair QL
 
 <span class="note">**Nota**: Esta entrada se actualizará cuando se produzcan novedades.</span>
 

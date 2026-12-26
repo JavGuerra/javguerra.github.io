@@ -38,11 +38,7 @@ export async function getSortedPostsData(
             href: getPostSlug(post),
             ...(includeFirstParagraph && {
                 firstParagraph: post.body
-                    ? post.body.split('\n\n')[0]
-                        .replace(/\[([^\]]+)\]\([^\)]+\)/g, '$1')
-                        .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-                        .replace(/\*(.+?)\*/g, '<em>$1</em>')
-                        .replace(/_(.+?)_/g, '<em>$1</em>')
+                    ? formatExcerpt(post.body.split('\n\n')[0])
                     : '',
             }),
         };
@@ -53,4 +49,23 @@ export async function getNewPost() {
   const sortedPosts = await getSortedPostsData();
 
   return sortedPosts[0] ?? null;
+}
+
+function formatExcerpt(text: string) {
+  const codes: string[] = [];
+
+  return text
+    // 1. Aparta el código y deja un marcador
+    .replace(/`+([^`]+)`+/g, (_, code) => `%%${codes.push(code) - 1}%%`)
+    // 2. Formato del resto del texto
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*(.+?)\*/g, '<em>$1</em>')
+    .replace(/(?<![\p{L}\p{N}_])_(.+?)_(?![\p{L}\p{N}_])/gu, '<em>$1</em>')
+    // 3. Devuelve el código a su sitio
+    .replace(/%%(\d+)%%/g, (_, i) =>
+      `<code>${codes[i]
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')}</code>`);
 }
