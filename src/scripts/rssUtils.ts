@@ -12,6 +12,18 @@ function getMimeType(src: string) {
 }
 */
 
+// Convierte en absolutas las direcciones de enlaces e imágenes
+function toAbsoluteUrls(html: string, base: URL) {
+  // Solo dentro de etiquetas, para no alterar los ejemplos de código
+  return html.replace(/<[a-z][^>]*>/gi, (tag) =>
+    tag.replace(/(\s(?:src|href)=")([^"]*)"/g, (match, attr, url) => {
+      const value = url.replaceAll('&amp;', '&').replaceAll('&#x26;', '&').replaceAll('&#38;', '&');
+      if (!URL.canParse(value, base)) return match;
+      return `${attr}${new URL(value, base).href.replaceAll('&', '&amp;')}"`;
+    }),
+  );
+}
+
 export async function getRssItems(posts: CollectionEntry<'posts'>[], site: URL) {
   const container = await AstroContainer.create();
 
@@ -32,8 +44,7 @@ export async function getRssItems(posts: CollectionEntry<'posts'>[], site: URL) 
         link: new URL(`/blog/${getPostSlug(post)}`, site).href,
         title: post.data.title,
         description: post.data.description,
-        // Convierte las rutas internas en absolutas
-        content: html.replace(/(src|href)="\/(?!\/)/g, `$1="${site.origin}/`),
+        content: toAbsoluteUrls(html, new URL(`/blog/${getPostSlug(post)}/`, site)),
         author: post.data.author || siteConfig.autor,
         pubDate: post.data.pubDate,
         categories: post.data.tags,
