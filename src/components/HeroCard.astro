@@ -9,6 +9,7 @@ interface Props {
   styles?: string;
   title?: string;
   transitionName?: boolean;
+  class?: string;
 }
 
 const {
@@ -16,13 +17,13 @@ const {
   img,
   alt,
   styles,
-  title = alt,
-  transitionName = true
+  transitionName = true,
+  class: className
 } = Astro.props;
 ---
 
-<li class="post-card scroll-reveal">
-  <a href={href} role="button" aria-label={title} data-astro-prefetch>
+<li class:list={["post-card scroll-reveal", className]}>
+  <a href={href} data-astro-prefetch>
 
     <div class="md:flex md:items-center">
 

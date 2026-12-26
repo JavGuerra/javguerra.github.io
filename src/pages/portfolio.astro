@@ -24,12 +24,11 @@ const projects = portfolio.map(project => {
 <BaseLayout pageTitle="Portfolio" subTitle="Mira lo que hago">
   <h2>Proyectos</h2>
 
-  <div class="-mt-2">
+  <ul class="-mt-2">
     {
       projects.map(project => (
-        <ul>
-          <div class="my-8">
             <HeroCard
+              class="my-8"
               href={`/blog/${project.route}`}
               img={project.image.default}
               alt={project.alt}
@@ -39,11 +38,9 @@ const projects = portfolio.map(project => {
               <h3 class="my-0 leading-snug">{`${project.title} →`}</h3>
               <p set:html={project.description}></p>
             </HeroCard>
-          </div>
-        </ul>
       ))
     }
-  </div>
+  </ul>
 
   <ul role="list" class="link-card-grid mt-12 bb-10">
     <Card href="/blog/tag/web" title="Sitios web">

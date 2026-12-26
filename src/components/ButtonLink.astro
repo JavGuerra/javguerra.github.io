@@ -25,7 +25,7 @@ const buttonClass = `${baseClass} ${stateClass} ${sizeClass}`.trim();
 <a 
   href={href || "#"} 
   class={buttonClass} 
-  aria-label={ariaLabel || text}
+  aria-label={ariaLabel}
   aria-disabled={isDisabled} 
   role="button" 
   data-astro-prefetch={!isBackButton && !isDisabled ? true : undefined}

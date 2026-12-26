@@ -1,22 +1,23 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ButtonLink from '../components/ButtonLink.astro';
 
 const title = `Error 404`;
 ---
 
 <BaseLayout pageTitle={title}>
   <section class="flex items-center h-full p-16">
-    <div class="container flex flex-col items-center justify-center px-5 mx-auto my-8">
+    <div class="container flex flex-col items-center justify-center px-5 mx-auto">
       <div class="max-w-md text-center">
-        <h2 class="mb-8 font-bold text-9xl">
+        <h1 class="mb-8 font-bold text-9xl">
           <span class="sr-only">Error</span>
           <span class="text-primary">404</span>
-        </h2>
-        <p class="text-3xl font-semibold md:text-3xl">Lo siento, no puede encontrar esta página.</p>
+        </h1>
+        <p class="text-3xl font-semibold md:text-3xl">Lo siento, no puedo encontrar esta página.</p>
         <p class="mt-4 mb-8 text-lg text-muted dark:text-slate-400">
-          Pero no te preocupes, puedes encontrar muchas otras cosas en mi página de inicio..
+          Pero no te preocupes, puedes usar el buscador y descubrir muchas otras entradas en este blog.
         </p>
-        <button onclick="history.back()" class="btn ml-4">Volver a la página anterior</button>
+        <ButtonLink text="← Volver a la página anterior" />
       </div>
     </div>
   </section>

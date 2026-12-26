@@ -17,8 +17,8 @@ const { title, resources, route = "" } = Astro.props;
 
 {resources.length > 0 && (
   <li>
+    <h2 class="mt-0 md:mt-2 md:pb-2">{title}</h2>
     <ul class="md:mb-4">
-      <h2 class="mt-0 md:mt-2 md:pb-2">{title}</h2>
       {resources.map((resource) => (
         <BlogPostLink
           href={route + resource.href}
