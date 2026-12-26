@@ -44,6 +44,11 @@ if (coverImage?.image) {
 
   <body data-pagefind-ignore={shouldIgnore ? '' : null}>
 
+    <a href="#contenido" data-pagefind-ignore
+      class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:px-4 focus:py-2 focus:rounded focus:bg-violet-700 focus:text-white focus:font-bold">
+      Saltar al contenido
+    </a>
+
     <MenuBar title={pageTitle} />
 
     <header transition:animate="slide">
@@ -51,7 +56,7 @@ if (coverImage?.image) {
       {subTitle && <p class="subtitle">{subTitle}</p>}
     </header>
 
-    <main class="my-8">
+    <main id="contenido" class="my-8" tabindex="-1">
       <slot />
     </main>
 
