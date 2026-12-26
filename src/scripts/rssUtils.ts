@@ -5,10 +5,12 @@ import type { ImageMetadata } from 'astro';
 import { getPostSlug } from '@/scripts/urlUtils';
 import siteConfig from '@/siteConfig.json';
 
+/* Solo se usa con enclosure
 function getMimeType(src: string) {
   const ext = src.split('?')[0].split('.').pop();
   return ext === 'svg' ? 'image/svg+xml' : ext === 'jpg' ? 'image/jpeg' : `image/${ext}`;
 }
+*/
 
 export async function getRssItems(posts: CollectionEntry<'posts'>[], site: URL) {
   const container = await AstroContainer.create();
@@ -35,11 +37,13 @@ export async function getRssItems(posts: CollectionEntry<'posts'>[], site: URL) 
         author: post.data.author || siteConfig.autor,
         pubDate: post.data.pubDate,
         categories: post.data.tags,
+        /* Desactivado: duplicaba la portada en algunos lectores
         enclosure: {
           url: new URL(cover.src, site).href,
           length: 0, // tamaño desconocido al generar el feed
           type: getMimeType(cover.src),
         },
+        */
       };
     }),
   );

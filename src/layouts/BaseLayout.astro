@@ -18,6 +18,7 @@ interface Props {
 }
 
 const disqusShortname = 'codice-1';
+const showCommentCount = false; // true para mostrar el número de comentarios
 const { pageTitle, subTitle, coverImage, rssUrl, rssTitle } = Astro.props;
 const showTitle = pageTitle != 'Error 404';
 const shouldIgnore = pageTitle.startsWith('«') || pageTitle === 'Blog';
@@ -56,11 +57,13 @@ if (coverImage?.image) {
 
     <Footer />
 
-    <script is:inline
-      id="dsq-count-scr"
-      src={'//' + disqusShortname + '.disqus.com/count.js'}
-      async
-    ></script>
+    {showCommentCount && (
+      <script is:inline
+        id="dsq-count-scr"
+        src={'//' + disqusShortname + '.disqus.com/count.js'}
+        async
+      ></script>
+    )}
 
   </body>
 
