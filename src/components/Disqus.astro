@@ -4,42 +4,54 @@ interface Props {
 }
 
 const { id } = Astro.props;
-const disqusShortname = 'codice-1';
 ---
 
 <section aria-labelledby="comments-header">
   <h2 id="comments-header" class="mb-8">Comentarios</h2>
 
-  <div id="disqus_thread" transition:persist></div>
+  <div id="disqus_thread" data-id={id}></div>
 </section>
 
-<script is:inline define:vars={{ id, disqusShortname }}>
+<script>
+  type DisqusConfig = (this: { page: { url: string; identifier: string } }) => void;
+
+  declare global {
+    interface Window {
+      DISQUS?: { reset(options: { reload: boolean; config: DisqusConfig }): void };
+      disqus_config?: DisqusConfig;
+    }
+  }
+
+  const shortname = 'codice-1';
+
   function loadDisqus() {
-    // Si Disqus ya existe en memoria (navegación entre páginas), reseteamos con los datos del nuevo post
+    const thread = document.getElementById('disqus_thread');
+    // En páginas sin comentarios no hace nada
+    if (!thread) return;
+
+    const config: DisqusConfig = function () {
+      this.page.url = window.location.href;
+      this.page.identifier = thread.dataset.id ?? '';
+    };
+
     if (window.DISQUS) {
-      window.DISQUS.reset({
-        reload: true,
-        config: function () {
-          this.page.url = window.location.href;
-          this.page.identifier = id;
-        }
-      });
+      window.DISQUS.reset({ reload: true, config });
       return;
     }
 
-    // Configuración e inyección para la primera carga
-    window.disqus_config = function () {
-      this.page.url = window.location.href;
-      this.page.identifier = id;
-    };
+    window.disqus_config = config;
 
-    const d = document;
-    const s = d.createElement('script');
-    s.src = `https://${disqusShortname}.disqus.com/embed.js`;
-    s.setAttribute('data-timestamp', +new Date());
-    (d.head || d.body).appendChild(s);
+    // Evita insertar embed.js dos veces si aún se está cargando
+    if (document.getElementById('dsq-embed')) return;
+
+    const script = document.createElement('script');
+    script.id = 'dsq-embed';
+    script.src = `https://${shortname}.disqus.com/embed.js`;
+    script.dataset.timestamp = String(Date.now());
+    document.head.appendChild(script);
   }
 
+  // Este módulo se ejecuta una sola vez: solo hay un listener
   document.addEventListener('astro:page-load', loadDisqus);
 </script>
 
