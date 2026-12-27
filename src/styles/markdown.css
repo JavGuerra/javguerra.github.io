@@ -22,7 +22,7 @@
     blockquote p:first-of-type::before, blockquote p:first-of-type::after,
     code::before, code::after { content: none; }
     
-    strong { @apply text-violet-700 dark:text-violet-300; }
+    strong { @apply text-violet-800 dark:text-violet-300; }
 
     hr { @apply my-8 }
 
@@ -35,6 +35,6 @@
     pre { @apply leading-tight; }
 
     button {
-        @apply px-3 bg-violet-500 text-white font-bold rounded hover:bg-violet-700 focus:outline-none focus:ring-2 focus:ring-violet-500 focus:ring-opacity-50 transition-colors;
+        @apply px-3 bg-violet-600 text-white font-bold rounded hover:bg-violet-800 focus:outline-none focus:ring-2 focus:ring-violet-600 focus:ring-opacity-50 transition-colors;
     }
 }

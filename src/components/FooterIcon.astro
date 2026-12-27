@@ -12,10 +12,10 @@ const { href, icon, alt } = Astro.props;
 
 <style>
     .footer-icon :global(svg path[data-hover-color="true"]) {
-        transition: fill 0.2s ease;
+        @apply transition-[fill] duration-200 ease-[ease];
     }
-
-    .footer-icon:hover :global(svg path[data-hover-color="true"]) {
-        fill: #8B5CF6;
+    
+        .footer-icon:hover :global(svg path[data-hover-color="true"]) {
+        @apply fill-violet-600;
     }
 </style>

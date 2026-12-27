@@ -39,7 +39,7 @@ const { page } = Astro.props;
     <section class="mt-8 mb-14 flex justify-between items-center gap-3">
       <ButtonLink
         href={page.url.prev ? page.url.prev : "#"}
-        text="←&nbsp;Anterior"
+        text='<span aria-hidden="true">←</span><span class="sr-only md:not-sr-only">&nbsp;Anterior</span>'
       />
 
       <span class="gray text-center">
@@ -48,12 +48,10 @@ const { page } = Astro.props;
         </small>
       </span>
 
-      <span class="mt-2">
-        <ButtonLink
-          href={page.url.next ? page.url.next : "#"}
-          text="Siguiente&nbsp;→"
-        />
-      </span>
+      <ButtonLink
+        href={page.url.next ? page.url.next : "#"}
+        text='<span class="sr-only md:not-sr-only">Siguiente&nbsp;</span><span aria-hidden="true">→</span>'
+      />
     </section>
 
   ) : (
