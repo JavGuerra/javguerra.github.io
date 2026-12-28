@@ -12,8 +12,8 @@ Cambiar a la última versión de Tailwind.
 ## Propuestas
 
 1. **Tipos de entradas** añadiendo entradas cortas con frases o enlaces breves.
-1. **Entradas relacionadas** al final de cada artículo, según las etiquetas que comparten. Es lo que más invita a seguir leyendo, sobre todo a quien llega desde un buscador.
-2. **Anterior y siguiente entrada.** La paginación la tienes en la lista del blog, pero no dentro de los artículos.
-3. **Índice de contenidos en los artículos largos.** En «12 sistemas operativos» o en la guía de Debian ayudaría mucho, y Astro ya te da los títulos de cada entrada para generarlo.
-4. **Tiempo estimado de lectura**, junto a la fecha. Se calcula solo al compilar.
-5. **Fecha de actualización.** Tu colección ya admite `updatedDate`, pero no se muestra. En las guías técnicas permite saber si siguen vigentes.
+2. **Entradas relacionadas** al final de cada artículo, según las etiquetas que comparten. Es lo que más invita a seguir leyendo, sobre todo a quien llega desde un buscador.
+3. **Anterior y siguiente entrada.** La paginación la tienes en la lista del blog, pero no dentro de los artículos.
+4. **Índice de contenidos en los artículos largos.** En «12 sistemas operativos» o en la guía de Debian ayudaría mucho, y Astro ya te da los títulos de cada entrada para generarlo.
+5. **Tiempo estimado de lectura**, junto a la fecha. Se calcula solo al compilar.
+6. **Fecha de actualización.** Tu colección ya admite `updatedDate`, pero no se muestra. En las guías técnicas permite saber si siguen vigentes.
